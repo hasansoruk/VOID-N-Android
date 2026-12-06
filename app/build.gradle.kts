@@ -19,14 +19,6 @@ android {
         debug { versionNameSuffix = "-debug" }
         release {
             isMinifyEnabled = false
-            if (signingProps.getProperty("storeFile") != null) {
-                signingConfig = signingConfigs.create("releaseConfig") {
-                    storeFile = file(signingProps.getProperty("storeFile"))
-                    storePassword = signingProps.getProperty("storePassword")
-                    keyAlias = signingProps.getProperty("keyAlias")
-                    keyPassword = signingProps.getProperty("keyPassword")
-                }
-            }
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
